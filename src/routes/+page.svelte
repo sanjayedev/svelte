@@ -1,2 +1,70 @@
-<h1>Welcome to SvelteKit</h1>
-<p>Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the documentation.</p>
+<script lang="ts">
+	import { onMount } from 'svelte';
+
+	let student = $state({
+		name: 'sam',
+		progress: 0,
+		skills: ['java']
+	});
+	$effect(() => {
+		document.title = `${student.name} - ${student.progress}%`;
+	});
+
+	$effect(() => {
+		console.log('Total skills:', student.skills.length);
+	});
+	let skillCount = $derived(student.skills.length);
+	let completed = $derived(student.progress === 100);
+	let remaining = $derived(100 - student.progress);
+	let level = $derived.by(() => {
+		const progress = student.progress;
+		if (progress < 40) return 'beginner';
+		if (progress < 70) return 'intermediate';
+		if (progress < 100) return 'advanced';
+		return 'completed';
+	});
+
+	function updateProgress() {
+		student.progress = Math.min(student.progress + 10, 100);
+	}
+	function addSkill(skill: string) {
+		if (!student.skills.includes(skill)) {
+			student.skills.push(skill);
+		}
+	}
+	function removeSkill(skill: string) {
+		student.skills = student.skills.filter((s) => s !== skill);
+	}
+	function reset() {
+		student.progress = 0;
+	}
+	onMount(() => {
+		const saved = localStorage.getItem('student');
+
+		if (saved) {
+			student = JSON.parse(saved);
+		}
+	});
+	let loaded = $state(false);
+
+	
+
+	$effect(() => {
+		if (!loaded) return;
+
+		localStorage.setItem('student', JSON.stringify(student));
+	});
+</script>
+
+<h1>{student.name}</h1>
+<p>progress:{student.progress}%</p>
+<p>skills:{student.skills.join(', ')}</p>
+<p>Total Skills :{skillCount}</p>
+<p>completed: {completed}</p>
+<p>Remaining : {remaining}</p>
+<p>Level: {level}</p>
+<button onclick={updateProgress}> update progress</button>
+<button onclick={() => addSkill('svelte')}>Add svelte</button>
+<button onclick={() => addSkill('python')}> Add Python </button>
+<button onclick={() => removeSkill('svelte')}> Remove svelte </button>
+<button onclick={reset}>Reset progress</button>
