@@ -1,39 +1,16 @@
-# Svelte Dashboard
+# Svelte Learning
 
-A minimal dashboard foundation built with SvelteKit, Svelte 5, TypeScript and Tailwind CSS.
+Learning Svelte 5 and SvelteKit through practical software engineering, advanced TypeScript, reactivity, and full-stack application development.
 
 ## Getting started
 
-```sh
+```bash
 npm ci
 npm run dev
 ```
 
-## Project structure
+Run `npm run check` for type checking and `npm run build` for a production build.
 
-```text
-src/
-  lib/          # Shared application code and assets
-  routes/       # Pages, layouts and global styles
-  app.html      # Application shell
-  app.d.ts      # Application type declarations
-static/         # Public static files
-```
+## Learning focus
 
-## Development conventions
-
-- Use `#lib/*` for shared library imports.
-- Keep route-specific code in `src/routes`.
-- Add reusable components under `src/lib/components` when needed.
-- Introduce feature modules and state management as requirements emerge.
-- Keep generated files, dependencies and secrets out of version control.
-
-## Quality checks
-
-```sh
-npm run check
-npm run lint
-npm run build
-```
-
-Use `npm run format` to format the source and `npm run preview` to preview a production build.
+Reactivity, component architecture, TypeScript, routing, state management, APIs, server-side programming, testing and debugging.
