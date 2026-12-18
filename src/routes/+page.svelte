@@ -1,4 +1,4 @@
-<script lang="ts">
+<!-- <script lang="ts">
 	import { onMount } from 'svelte';
 
 	let student = $state({
@@ -67,4 +67,13 @@
 <button onclick={() => addSkill('svelte')}>Add svelte</button>
 <button onclick={() => addSkill('python')}> Add Python </button>
 <button onclick={() => removeSkill('svelte')}> Remove svelte </button>
-<button onclick={reset}>Reset progress</button>
+<button onclick={reset}>Reset progress</button> -->
+
+<!-- Empolyee card  -->
+<script lang="ts">
+    import EmployeeCard from '#lib/EmpolyeeCard.svelte';
+</script>
+<div class="flex gap-2 flex-col">
+<EmployeeCard  name="Naveen" salary = {15000}  />
+<EmployeeCard  name="Suson"  salary = {20000}/>
+</div>
