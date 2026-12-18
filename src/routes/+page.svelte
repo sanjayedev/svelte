@@ -70,10 +70,33 @@
 <button onclick={reset}>Reset progress</button> -->
 
 <!-- Empolyee card  -->
-<script lang="ts">
-    import EmployeeCard from '#lib/EmpolyeeCard.svelte';
+<!-- <script lang="ts">
+	import EmployeeCard from '#lib/EmpolyeeCard.svelte';
+	let active = $state(true);
 </script>
-<div class="flex gap-2 flex-col">
-<EmployeeCard  name="Naveen" salary = {15000}  />
-<EmployeeCard  name="Suson"  salary = {20000}/>
-</div>
+
+<div class="flex flex-col gap-2">
+	<EmployeeCard name="Naveen" salary={15000} {active} />
+	<EmployeeCard name="Suson" salary={20000} active={false} />
+	<button onclick={() => (active = !active)}> Not active </button>
+</div> -->
+<!-- endd -->
+
+<!-- Toggle -->
+<!-- <script lang="ts">
+    import TextInput from "#lib/TextInput.svelte";
+
+    let enabled= $state(true);
+</script>
+<TextInput bind:enabled />
+<p> Parent state: {enabled} </p> -->
+<!-- End -->
+<script lang="ts">
+    import Counter from '#lib/counter.svelte';
+    let count = $state(0);
+     function increment(){
+       count++;
+     }
+</script>
+   <Counter {count} onIncrement = {increment}/>
+    
