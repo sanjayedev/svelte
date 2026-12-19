@@ -91,12 +91,53 @@
 <TextInput bind:enabled />
 <p> Parent state: {enabled} </p> -->
 <!-- End -->
-<script lang="ts">
+<!-- Counter -->
+<!-- <script lang="ts">
     import Counter from '#lib/counter.svelte';
     let count = $state(0);
      function increment(){
        count++;
      }
 </script>
-   <Counter {count} onIncrement = {increment}/>
+   <Counter {count} onIncrement = {increment}/> -->
+<!-- End -->
+<!-- SearchBar -->
+<!-- <script lang="ts">
+    import SearchBar from '#lib/SearchBar.svelte';
+
+    let SearchTerm = $state('');
+    function handleSearch(query:string){
+      SearchTerm = query.trim();
+      
+    }
+</script>
+<SearchBar onSearch = {handleSearch}/>
+<p>Seraching for : {SearchTerm}</p> -->
+<!-- End -->
+<script lang="ts">
+    interface Employee{
+      id: number;
+      name: string;
+      department: string;
+    }
+    let employees = $state<Employee[]>([
+      {id:1, name:"vikas", department:"Design"},
+      {id:2, name:"gokul", department:"development"},
+      {id:3, name:"sam", department:"consulting"}
+    ]);
+    function removeEmployee(id: number) {
+        employees = employees.filter(
+            employee => employee.id !== id
+        );
+    }
+</script>
+{#each employees as employee(employee.id)}
+<div class="flex gap-2">
+    <h1>{employee.name}</h1>,
+    <p>Department : {employee.department}</p>
+    <button onclick = {()=> removeEmployee(employee.id)}> Remove </button>
+</div>
+{:else}
+<p> no employee found.</p>
+{/each}
     
